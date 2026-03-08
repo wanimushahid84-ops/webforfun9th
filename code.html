@@ -1,65 +1,172 @@
-<html>
-        <head><title>Downloaded HTML</title></head>
-        <body>
-            <pre style="white-space: pre-wrap; word-wrap: break-word;"><!DOCTYPE html>
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<title>Class 9 Fun Zone</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 9 Portal</title>
 
 <style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+}
+
 body{
-    font-family: Arial;
-    background: linear-gradient(to right, #4facfe, #00f2fe);
-    text-align:center;
-    color:white;
+background:#0f172a;
+color:white;
+min-height:100vh;
+display:flex;
+flex-direction:column;
 }
 
-.box{
-    background:white;
-    color:black;
-    width:60%;
-    margin:auto;
-    padding:20px;
-    border-radius:10px;
+/* HEADER */
+
+header{
+background:#020617;
+padding:20px;
+text-align:center;
+font-size:22px;
+border-bottom:1px solid #1e293b;
 }
 
-button{
-    padding:10px 20px;
-    font-size:18px;
-    background:#ff4757;
-    color:white;
-    border:none;
-    border-radius:5px;
+/* MAIN */
+
+main{
+flex:1;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
 }
+
+/* TAP BOX */
+
+.open-box{
+width:320px;
+height:160px;
+background:#1e293b;
+border-radius:12px;
+display:flex;
+justify-content:center;
+align-items:center;
+cursor:pointer;
+font-size:22px;
+transition:0.3s;
+border:1px solid #334155;
+}
+
+.open-box:hover{
+background:#334155;
+transform:scale(1.05);
+}
+
+/* AUDIO SECTION */
+
+#audioPage{
+display:none;
+width:100%;
+max-width:900px;
+padding:30px;
+}
+
+.audio-card{
+background:#1e293b;
+padding:20px;
+border-radius:10px;
+margin-bottom:20px;
+border:1px solid #334155;
+}
+
+audio{
+width:100%;
+margin-top:10px;
+}
+
+.back{
+margin-bottom:20px;
+cursor:pointer;
+color:#38bdf8;
+}
+
+/* FOOTER */
+
+footer{
+text-align:center;
+padding:15px;
+background:#020617;
+border-top:1px solid #1e293b;
+font-size:14px;
+}
+
 </style>
-
-<script>
-function prank(){
-    alert("⚠️ SYSTEM HACKED ⚠️ Just kidding 😂 Welcome to Class 9 Fun Zone!");
-}
-</script>
 
 </head>
 
 <body>
 
-<h1>🎓 Welcome to Class 9 Fun Zone</h1>
+<header>
+Class 9 web for fun
+</header>
 
-<div class="box">
-<h2>Made by Class 9 Students</h2>
-<p>This website is just for fun 😎</p>
+<main>
 
-<button onclick="prank()">Click for Surprise</button>
+<!-- OPEN BOX -->
+
+<div id="openBox" class="open-box" onclick="openAudio()">
+Tap to Open
+</div>
+
+<!-- AUDIO PAGE -->
+
+<div id="audioPage">
+
+<div class="back" onclick="goBack()">← Back</div>
+
+<div class="audio-card">
+<h3>Audio 1</h3>
+<audio controls>
+<source src="recording-1772967006453.mp3" type="audio/mpeg">
+</audio>
+</div>
+
+<div class="audio-card">
+<h3>Audio 2</h3>
+<audio controls>
+<source src="audio2.mp3" type="audio/mpeg">
+</audio>
+</div>
+
+<div class="audio-card">
+<h3>Audio 3</h3>
+<audio controls>
+<source src="audio3.mp3" type="audio/mpeg">
+</audio>
+</div>
 
 </div>
 
-<br>
+</main>
 
-<p>😂 Joke of the Day:</p>
-<p><b>Why did the student eat his homework?</b></p>
-<p>Because the teacher said it was a piece of cake!</p>
+<footer>
+© 2026 Class 9 Website
+</footer>
+
+<script>
+
+function openAudio(){
+document.getElementById("openBox").style.display="none";
+document.getElementById("audioPage").style.display="block";
+}
+
+function goBack(){
+document.getElementById("audioPage").style.display="none";
+document.getElementById("openBox").style.display="flex";
+}
+
+</script>
 
 </body>
-</html></pre>
-        </body>
-    </html>
+</html>
